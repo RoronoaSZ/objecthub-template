@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Tests
+coverage/
+test-results/
+playwright-report/
+
+# Lock files
+package-lock.json
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Cache
+.cache/
+.vite/
+
+# Static assets
+public/
