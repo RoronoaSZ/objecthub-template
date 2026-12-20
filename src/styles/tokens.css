@@ -1,0 +1,42 @@
+:root {
+  /* Typography */
+  --oh-font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --oh-font-size-xs: 0.75rem;
+  --oh-font-size-sm: 0.875rem;
+  --oh-font-size-base: 1rem;
+  --oh-font-size-lg: 1.125rem;
+  --oh-font-size-xl: 1.25rem;
+  --oh-font-size-2xl: 1.5rem;
+  --oh-font-size-3xl: 2rem;
+
+  /* Border radius */
+  --oh-radius-sm: 8px;
+  --oh-radius-md: 12px;
+  --oh-radius-lg: 16px;
+  --oh-radius-xl: 24px;
+  --oh-radius-2xl: 32px;
+  --oh-radius-full: 9999px;
+
+  /* Layout */
+  --oh-page-padding: 16px;
+  --oh-content-max-width: 1280px;
+  --oh-navigation-height: 72px;
+  --oh-touch-target: 44px;
+
+  /* Glassmorphism */
+  --oh-glass-blur: 16px;
+  --oh-glass-blur-strong: 24px;
+
+  /* Transitions */
+  --oh-duration-fast: 150ms;
+  --oh-duration-normal: 250ms;
+  --oh-duration-slow: 400ms;
+  --oh-transition-easing: ease-in-out;
+
+  /* Layering */
+  --oh-z-navigation: 20;
+  --oh-z-overlay: 40;
+  --oh-z-modal: 50;
+}

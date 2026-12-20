@@ -1,101 +1,52 @@
 import { useState } from 'react';
-import heroImg from './assets/hero.png';
-import reactLogo from './assets/react.svg';
-import viteLogo from './assets/vite.svg';
-import './App.css';
+import { Layers, Moon, Sun } from 'lucide-react';
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [isDark, setIsDark] = useState(false);
+
+  const toggleTheme = () => {
+    const nextTheme = !isDark;
+
+    document.documentElement.dataset.theme = nextTheme ? 'dark' : 'light';
+
+    setIsDark(nextTheme);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
-          Count is {count}
+    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-background p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -right-20 size-80 rounded-full bg-(--oh-glow-primary) blur-3xl"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-20 -left-20 size-72 rounded-full bg-(--oh-glow-secondary) blur-3xl"
+      />
+
+      <section className="relative w-full max-w-sm rounded-card border border-glass-border bg-glass p-8 text-center shadow-glass backdrop-blur-glass">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Enable light theme' : 'Enable dark theme'}
+          className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-surface text-foreground"
+        >
+          {isDark ? <Sun size={20} /> : <Moon size={20} />}
         </button>
-      </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="mx-auto mb-6 flex size-16 items-center justify-center rounded-card bg-primary text-on-primary">
+          <Layers size={32} aria-hidden="true" />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+
+        <h1 className="text-3xl font-bold text-foreground">ObjectHub</h1>
+
+        <p className="mt-2 text-sm text-muted">Universal Catalog Template</p>
+
+        <div className="mt-6 rounded-full bg-primary px-6 py-3 font-medium text-on-primary">
+          Design System
         </div>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   );
 }
 

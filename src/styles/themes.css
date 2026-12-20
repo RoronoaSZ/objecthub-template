@@ -1,0 +1,75 @@
+/* Light theme */
+:root {
+  color-scheme: light;
+
+  /* Brand colors */
+  --oh-color-primary: #008b8b;
+  --oh-color-primary-hover: #006d6d;
+  --oh-color-on-primary: #071f22;
+  --oh-color-accent: #2dd4bf;
+
+  /* Background and surfaces */
+  --oh-color-background: #f0f5f7;
+  --oh-color-surface: #ffffff;
+  --oh-color-surface-muted: #e2ecef;
+
+  /* Text colors */
+  --oh-color-text: #101820;
+  --oh-color-text-muted: #475569;
+
+  /* Borders and focus */
+  --oh-color-border: #cbd5e1;
+  --oh-color-focus: #008b8b;
+
+  /* Glass surfaces */
+  --oh-glass-background: rgba(255, 255, 255, 0.65);
+  --oh-glass-border: rgba(255, 255, 255, 0.8);
+  --oh-glass-shadow: 0 8px 24px rgba(16, 24, 32, 0.08);
+
+  /* Decorative background */
+  --oh-glow-primary: rgba(45, 212, 191, 0.28);
+  --oh-glow-secondary: rgba(0, 139, 139, 0.12);
+
+  /* Feedback colors */
+  --oh-color-success: #15803d;
+  --oh-color-warning: #b45309;
+  --oh-color-error: #b91c1c;
+}
+
+/* Dark theme */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Brand colors */
+  --oh-color-primary: #14b8a6;
+  --oh-color-primary-hover: #0d9488;
+  --oh-color-on-primary: #071f22;
+  --oh-color-accent: #5eead4;
+
+  /* Background and surfaces */
+  --oh-color-background: #0c1920;
+  --oh-color-surface: #1b3039;
+  --oh-color-surface-muted: #263d47;
+
+  /* Text colors */
+  --oh-color-text: #f1f5f9;
+  --oh-color-text-muted: #94a3b8;
+
+  /* Borders and focus */
+  --oh-color-border: #40545e;
+  --oh-color-focus: #5eead4;
+
+  /* Glass surfaces */
+  --oh-glass-background: rgba(27, 48, 57, 0.72);
+  --oh-glass-border: rgba(255, 255, 255, 0.12);
+  --oh-glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  /* Decorative background */
+  --oh-glow-primary: rgba(20, 184, 166, 0.25);
+  --oh-glow-secondary: rgba(0, 139, 139, 0.15);
+
+  /* Feedback colors */
+  --oh-color-success: #4ade80;
+  --oh-color-warning: #fbbf24;
+  --oh-color-error: #f87171;
+}
