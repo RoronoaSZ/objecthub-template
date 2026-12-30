@@ -2,6 +2,40 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+
+    <script>
+      (() => {
+        let theme = 'system';
+
+        try {
+          const storedTheme = localStorage.getItem('objecthub-theme');
+
+          if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
+            theme = storedTheme;
+          }
+        } catch {
+          // Fall back to the system preference.
+        }
+
+        const resolvedTheme =
+          theme === 'system'
+            ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : theme;
+
+        document.documentElement.dataset.theme = resolvedTheme;
+        document.documentElement.style.colorScheme = resolvedTheme;
+      })();
+    </script>
+
+    <style>
+      html {
+        background-color: var(--oh-color-background, Canvas);
+      }
+    </style>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>objecthub-template</title>

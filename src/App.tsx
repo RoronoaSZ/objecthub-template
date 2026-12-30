@@ -1,7 +1,12 @@
-import { Layers, Package, Palette } from 'lucide-react';
+import { Layers, Package, Palette, Search } from 'lucide-react';
 
 import { AppBackground } from './components/layout/AppBackground/AppBackground';
 import { GlassCard } from './components/ui/GlassCard/GlassCard';
+import { Button } from './components/ui/Button/Button';
+import { ArrowRight } from 'lucide-react';
+import { Heart, Settings, Plus } from 'lucide-react';
+import { IconButton } from './components/ui/IconButton/IconButton';
+import { ThemeSwitcher } from './features/theme/ThemeSwitcher/ThemeSwitcher';
 
 function App() {
   return (
@@ -38,6 +43,78 @@ function App() {
             <p className="mt-1 text-sm text-muted">Customizable</p>
           </GlassCard>
         </div>
+
+        <GlassCard className="space-y-6 p-6">
+          <h2 className="text-xl font-semibold">Button components</h2>
+
+          {/* Variants */}
+          <div className="flex flex-col gap-3">
+            <Button variant="primary" shape="pill">
+              Discover
+              <ArrowRight size={20} aria-hidden="true" />
+            </Button>
+
+            <Button variant="secondary" shape="pill">
+              Secondary
+            </Button>
+
+            <Button variant="outline" shape="pill">
+              Outline
+            </Button>
+
+            <Button variant="ghost" shape="pill">
+              Ghost
+            </Button>
+          </div>
+
+          {/* Sizes */}
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm" shape="pill">
+              Small
+            </Button>
+            <Button size="md" shape="pill">
+              Medium
+            </Button>
+            <Button size="lg" shape="pill">
+              Large
+            </Button>
+          </div>
+
+          {/* States */}
+          <div className="flex flex-col gap-3">
+            <Button isLoading shape="pill">
+              Loading...
+            </Button>
+
+            <Button disabled shape="pill">
+              Disabled
+            </Button>
+          </div>
+
+          <GlassCard className="space-y-4 p-6">
+            <h2 className="text-xl font-semibold">Icon Buttons</h2>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <IconButton icon={Search} aria-label="Search" />
+
+              <IconButton icon={Heart} variant="secondary" aria-label="Add to favorites" />
+
+              <IconButton icon={Settings} variant="outline" aria-label="Settings" />
+
+              <IconButton icon={Plus} variant="ghost" aria-label="Add item" />
+
+              <IconButton icon={Search} aria-label="Search" disabled />
+
+              <IconButton icon={Search} aria-label="Search" isLoading />
+            </div>
+          </GlassCard>
+
+          <GlassCard className="space-y-4 p-6">
+            <h2 className="text-xl font-semibold">Appearance</h2>
+
+            <ThemeSwitcher />
+          </GlassCard>
+        </GlassCard>
       </main>
     </AppBackground>
   );
